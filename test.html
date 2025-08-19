@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alex Rivera - Full Stack Developer & AI Innovator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --glass-bg: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.2);
+        --dark-bg: #0a0a0a;
+        --dark-card: #1a1a1a;
+      }
+
+      .dark-mode {
+        background: var(--dark-bg);
+        color: #ffffff;
+      }
+
+      .dark-mode .glass-card {
+        background: rgba(26, 26, 26, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+      }
+
+      .gradient-text {
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .floating-element {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      .typing-cursor {
+        animation: blink 1s infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .skill-circle {
+        stroke-dasharray: 283;
+        stroke-dashoffset: 283;
+        transition: stroke-dashoffset 2s ease-in-out;
+      }
+
+      .project-card {
+        transform-style: preserve-3d;
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .project-card:hover {
+        transform: rotateY(10deg) rotateX(10deg) translateZ(20px);
+      }
+
+      .parallax-bg {
+        transform: translateZ(0);
+        will-change: transform;
+      }
+
+      .scroll-indicator {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary-gradient);
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 9999;
+      }
+
+      .nav-blur {
+        backdrop-filter: blur(20px);
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+      }
+
+      .dark-mode .nav-blur {
+        background: rgba(10, 10, 10, 0.9);
+      }
+
+      .counter {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .testimonial-card {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.05)
+        );
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .service-card {
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .dark-mode .service-card {
+        background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .contact-form {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .input-group {
+        position: relative;
+        margin-bottom: 2rem;
+      }
+
+      .input-group input,
+      .input-group textarea {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .input-group input:focus,
+      .input-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .input-group label {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        color: rgba(255, 255, 255, 0.7);
+        transition: all 0.3s ease;
+        pointer-events: none;
+      }
+
+      .input-group input:focus + label,
+      .input-group input:not(:placeholder-shown) + label,
+      .input-group textarea:focus + label,
+      .input-group textarea:not(:placeholder-shown) + label {
+        top: -0.5rem;
+        left: 0.5rem;
+        font-size: 0.8rem;
+        color: #667eea;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 0 0.5rem;
+        border-radius: 4px;
+      }
+
+      .chatbot-widget {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        background: var(--primary-gradient);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+
+      .chatbot-widget:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        max-width: 90%;
+        max-height: 90%;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .tech-icon {
+        transition: all 0.3s ease;
+      }
+
+      .tech-icon:hover {
+        transform: scale(1.2) rotate(10deg);
+      }
+
+      @media (max-width: 768px) {
+        .project-card:hover {
+          transform: none;
+        }
+      }
+
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--dark-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        transition: opacity 0.5s ease;
+      }
+
+      .loading-screen.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loader {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(102, 126, 234, 0.3);
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body class="overflow-x-hidden">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loader"></div>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Navigation -->
+    <nav
+      class="fixed top-0 w-full z-50 transition-all duration-300"
+      id="navbar"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="text-2xl font-bold gradient-text">Alex Rivera</div>
+
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="#home"
+              class="nav-link text-gray-600 hover:text-gray-800 transition-colors"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="nav-link text-gray-600 hover:text-gray-800 transition-colors"
+              >About</a
+            >
+            <a
+              href="#projects"
+              class="nav-link text-gray-600 hover:text-gray-800 transition-colors"
+              >Projects</a
+            >
+            <a
+              href="#skills"
+              class="nav-link text-gray-600 hover:text-gray-800 transition-colors"
+              >Skills</a
+            >
+            <a
+              href="#services"
+              class="nav-link text-gray-600 hover:text-gray-800 transition-colors"
+              >Services</a
+            >
+            <a
+              href="#testimonials"
+              class="nav-link text-gray-600 hover:text-gray-800 transition-colors"
+              >Testimonials</a
+            >
+            <a
+              href="#contact"
+              class="nav-link text-gray-600 hover:text-gray-800 transition-colors"
+              >Contact</a
+            >
+
+            <button
+              onclick="toggleTheme()"
+              class="p-2 rounded-full glass-card hover:scale-110 transition-transform"
+            >
+              <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+          </div>
+
+          <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden nav-blur">
+        <div class="px-6 py-4 space-y-4">
+          <a href="#home" class="block py-2 text-gray-600 hover:text-gray-800"
+            >Home</a
+          >
+          <a href="#about" class="block py-2 text-gray-600 hover:text-gray-800"
+            >About</a
+          >
+          <a
+            href="#projects"
+            class="block py-2 text-gray-600 hover:text-gray-800"
+            >Projects</a
+          >
+          <a href="#skills" class="block py-2 text-gray-600 hover:text-gray-800"
+            >Skills</a
+          >
+          <a
+            href="#services"
+            class="block py-2 text-gray-600 hover:text-gray-800"
+            >Services</a
+          >
+          <a
+            href="#testimonials"
+            class="block py-2 text-gray-600 hover:text-gray-800"
+            >Testimonials</a
+          >
+          <a
+            href="#contact"
+            class="block py-2 text-gray-600 hover:text-gray-800"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="min-h-screen relative overflow-hidden flex items-center justify-center"
+    >
+      <canvas class="hero-canvas" id="heroCanvas"></canvas>
+
+      <div class="relative z-10 text-center text-white max-w-6xl mx-auto px-6">
+        <div class="floating-element mb-8">
+          <div
+            class="w-40 h-40 mx-auto mb-8 rounded-full glass-card flex items-center justify-center text-6xl"
+          >
+            🚀
+          </div>
+        </div>
+
+        <h1 class="text-6xl md:text-8xl font-black mb-6 leading-tight">
+          Hi, I'm <span class="gradient-text">Alex Rivera</span>
+        </h1>
+
+        <div
+          class="text-2xl md:text-4xl mb-8 h-20 flex items-center justify-center"
+        >
+          <span id="typingText" class="typing-cursor"
+            >Full Stack Developer</span
+          >
+        </div>
+
+        <p
+          class="text-xl md:text-2xl mb-12 opacity-90 max-w-3xl mx-auto leading-relaxed"
+        >
+          Crafting next-generation digital experiences with cutting-edge
+          technology, innovative design, and artificial intelligence
+        </p>
+
+        <div
+          class="flex flex-col sm:flex-row gap-6 justify-center items-center"
+        >
+          <button
+            onclick="scrollToSection('projects')"
+            class="group relative px-8 py-4 bg-white text-gray-800 rounded-full font-semibold overflow-hidden transition-all duration-300 hover:scale-105"
+          >
+            <span class="relative z-10">Explore My Work</span>
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"
+            ></div>
+            <span
+              class="absolute inset-0 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >Explore My Work</span
+            >
+          </button>
+
+          <button
+            onclick="scrollToSection('contact')"
+            class="px-8 py-4 border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-gray-800 transition-all duration-300 hover:scale-105"
+          >
+            Let's Connect
+          </button>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div
+          class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
+        >
+          <div
+            class="w-6 h-10 border-2 border-white rounded-full flex justify-center"
+          >
+            <div class="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Elements -->
+      <div class="absolute top-20 left-10 floating-element opacity-20">
+        <i class="fab fa-react text-6xl text-blue-400"></i>
+      </div>
+      <div
+        class="absolute top-40 right-20 floating-element opacity-20"
+        style="animation-delay: 1s"
+      >
+        <i class="fab fa-node-js text-6xl text-green-400"></i>
+      </div>
+      <div
+        class="absolute bottom-40 left-20 floating-element opacity-20"
+        style="animation-delay: 2s"
+      >
+        <i class="fas fa-brain text-6xl text-purple-400"></i>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <!-- Image/Video Side -->
+          <div class="relative">
+            <div class="glass-card p-8 rounded-3xl">
+              <div
+                class="aspect-square bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 rounded-2xl flex items-center justify-center text-8xl relative overflow-hidden"
+              >
+                <div class="absolute inset-0 bg-black opacity-20"></div>
+                <span class="relative z-10">👨‍💻</span>
+              </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="absolute -bottom-6 -right-6 glass-card p-6 rounded-2xl">
+              <div class="text-center">
+                <div
+                  class="text-3xl font-bold gradient-text counter"
+                  data-target="150"
+                >
+                  0
+                </div>
+                <div class="text-sm opacity-70">Projects Completed</div>
+              </div>
+            </div>
+
+            <div class="absolute -top-6 -left-6 glass-card p-6 rounded-2xl">
+              <div class="text-center">
+                <div
+                  class="text-3xl font-bold gradient-text counter"
+                  data-target="5"
+                >
+                  0
+                </div>
+                <div class="text-sm opacity-70">Years Experience</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Side -->
+          <div class="space-y-8">
+            <div>
+              <h2 class="text-5xl md:text-6xl font-black mb-6">
+                About <span class="gradient-text">Me</span>
+              </h2>
+              <p class="text-xl leading-relaxed mb-6 opacity-80">
+                I'm a passionate Full Stack Developer and AI enthusiast with
+                over 5 years of experience creating innovative digital solutions
+                that push the boundaries of what's possible.
+              </p>
+              <p class="text-lg leading-relaxed opacity-70">
+                My expertise spans modern web technologies, machine learning,
+                and user-centered design. I believe in crafting experiences that
+                are not just functional, but truly transformative.
+              </p>
+            </div>
+
+            <!-- Experience Timeline -->
+            <div class="space-y-6">
+              <h3 class="text-2xl font-bold mb-6">Experience Journey</h3>
+
+              <div class="timeline-item flex items-start space-x-4 group">
+                <div
+                  class="w-4 h-4 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mt-2 group-hover:scale-125 transition-transform"
+                ></div>
+                <div class="flex-1">
+                  <h4 class="font-bold text-lg">Senior Full Stack Developer</h4>
+                  <p class="text-purple-400 font-semibold">
+                    TechInnovate Corp • 2022 - Present
+                  </p>
+                  <p class="opacity-70 mt-2">
+                    Leading development of AI-powered applications and mentoring
+                    junior developers
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item flex items-start space-x-4 group">
+                <div
+                  class="w-4 h-4 bg-gradient-to-r from-blue-500 to-green-500 rounded-full mt-2 group-hover:scale-125 transition-transform"
+                ></div>
+                <div class="flex-1">
+                  <h4 class="font-bold text-lg">Full Stack Developer</h4>
+                  <p class="text-blue-400 font-semibold">
+                    StartupHub • 2020 - 2022
+                  </p>
+                  <p class="opacity-70 mt-2">
+                    Built scalable web applications and integrated ML models
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item flex items-start space-x-4 group">
+                <div
+                  class="w-4 h-4 bg-gradient-to-r from-green-500 to-yellow-500 rounded-full mt-2 group-hover:scale-125 transition-transform"
+                ></div>
+                <div class="flex-1">
+                  <h4 class="font-bold text-lg">Frontend Developer</h4>
+                  <p class="text-green-400 font-semibold">
+                    DesignStudio • 2019 - 2020
+                  </p>
+                  <p class="opacity-70 mt-2">
+                    Created responsive interfaces and interactive experiences
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-3 gap-6 pt-8">
+              <div class="text-center">
+                <div
+                  class="text-2xl font-bold gradient-text counter"
+                  data-target="50"
+                >
+                  0
+                </div>
+                <div class="text-sm opacity-70">Happy Clients</div>
+              </div>
+              <div class="text-center">
+                <div
+                  class="text-2xl font-bold gradient-text counter"
+                  data-target="25"
+                >
+                  0
+                </div>
+                <div class="text-sm opacity-70">AI Projects</div>
+              </div>
+              <div class="text-center">
+                <div
+                  class="text-2xl font-bold gradient-text counter"
+                  data-target="100"
+                >
+                  0
+                </div>
+                <div class="text-sm opacity-70">GitHub Repos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl md:text-6xl font-black mb-6">
+            Featured <span class="gradient-text">Projects</span>
+          </h2>
+          <p class="text-xl opacity-70 max-w-3xl mx-auto">
+            A showcase of innovative solutions spanning web applications, AI
+            integrations, and cutting-edge digital experiences
+          </p>
+        </div>
+
+        <!-- Project Filter -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+          <button
+            class="filter-btn active px-6 py-3 rounded-full glass-card font-semibold transition-all hover:scale-105"
+            data-filter="all"
+          >
+            All Projects
+          </button>
+          <button
+            class="filter-btn px-6 py-3 rounded-full glass-card font-semibold transition-all hover:scale-105"
+            data-filter="web"
+          >
+            Web Apps
+          </button>
+          <button
+            class="filter-btn px-6 py-3 rounded-full glass-card font-semibold transition-all hover:scale-105"
+            data-filter="ai"
+          >
+            AI/ML
+          </button>
+          <button
+            class="filter-btn px-6 py-3 rounded-full glass-card font-semibold transition-all hover:scale-105"
+            data-filter="mobile"
+          >
+            Mobile
+          </button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+          <!-- Project 1 -->
+          <div
+            class="project-card glass-card rounded-3xl overflow-hidden group cursor-pointer"
+            data-category="ai"
+            onclick="openProjectModal('project1')"
+          >
+            <div
+              class="aspect-video bg-gradient-to-br from-purple-500 to-pink-500 relative overflow-hidden"
+            >
+              <div
+                class="absolute inset-0 flex items-center justify-center text-6xl"
+              >
+                🤖
+              </div>
+              <div
+                class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity"
+              ></div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="fas fa-external-link-alt text-white text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">AI Chat Assistant</h3>
+              <p class="opacity-70 mb-4 text-sm">
+                Advanced conversational AI with natural language processing and
+                contextual understanding
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="tech-icon px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs"
+                  >React</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs"
+                  >Node.js</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs"
+                  >OpenAI</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="text-purple-400 hover:text-purple-300 transition-colors"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="text-gray-400 hover:text-gray-300 transition-colors"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+                <span class="text-xs opacity-50">Click for details</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div
+            class="project-card glass-card rounded-3xl overflow-hidden group cursor-pointer"
+            data-category="web"
+            onclick="openProjectModal('project2')"
+          >
+            <div
+              class="aspect-video bg-gradient-to-br from-blue-500 to-cyan-500 relative overflow-hidden"
+            >
+              <div
+                class="absolute inset-0 flex items-center justify-center text-6xl"
+              >
+                📊
+              </div>
+              <div
+                class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity"
+              ></div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="fas fa-external-link-alt text-white text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">Analytics Dashboard</h3>
+              <p class="opacity-70 mb-4 text-sm">
+                Real-time data visualization platform with interactive charts
+                and predictive analytics
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="tech-icon px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs"
+                  >Vue.js</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-xs"
+                  >D3.js</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-xs"
+                  >Firebase</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="text-purple-400 hover:text-purple-300 transition-colors"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="text-gray-400 hover:text-gray-300 transition-colors"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+                <span class="text-xs opacity-50">Click for details</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div
+            class="project-card glass-card rounded-3xl overflow-hidden group cursor-pointer"
+            data-category="web"
+            onclick="openProjectModal('project3')"
+          >
+            <div
+              class="aspect-video bg-gradient-to-br from-green-500 to-blue-500 relative overflow-hidden"
+            >
+              <div
+                class="absolute inset-0 flex items-center justify-center text-6xl"
+              >
+                🛒
+              </div>
+              <div
+                class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity"
+              ></div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="fas fa-external-link-alt text-white text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">E-Commerce Platform</h3>
+              <p class="opacity-70 mb-4 text-sm">
+                Full-featured online marketplace with AI-powered recommendations
+                and analytics
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="tech-icon px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs"
+                  >Next.js</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs"
+                  >MongoDB</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs"
+                  >Stripe</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="text-purple-400 hover:text-purple-300 transition-colors"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="text-gray-400 hover:text-gray-300 transition-colors"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+                <span class="text-xs opacity-50">Click for details</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div
+            class="project-card glass-card rounded-3xl overflow-hidden group cursor-pointer"
+            data-category="mobile"
+            onclick="openProjectModal('project4')"
+          >
+            <div
+              class="aspect-video bg-gradient-to-br from-pink-500 to-orange-500 relative overflow-hidden"
+            >
+              <div
+                class="absolute inset-0 flex items-center justify-center text-6xl"
+              >
+                📱
+              </div>
+              <div
+                class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity"
+              ></div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="fas fa-external-link-alt text-white text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">Fitness Tracker App</h3>
+              <p class="opacity-70 mb-4 text-sm">
+                Cross-platform mobile app with AI-powered workout
+                recommendations and progress tracking
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="tech-icon px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs"
+                  >React Native</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs"
+                  >TensorFlow</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs"
+                  >Node.js</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="text-purple-400 hover:text-purple-300 transition-colors"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="text-gray-400 hover:text-gray-300 transition-colors"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+                <span class="text-xs opacity-50">Click for details</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5 -->
+          <div
+            class="project-card glass-card rounded-3xl overflow-hidden group cursor-pointer"
+            data-category="ai"
+            onclick="openProjectModal('project5')"
+          >
+            <div
+              class="aspect-video bg-gradient-to-br from-indigo-500 to-purple-500 relative overflow-hidden"
+            >
+              <div
+                class="absolute inset-0 flex items-center justify-center text-6xl"
+              >
+                🧠
+              </div>
+              <div
+                class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity"
+              ></div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="fas fa-external-link-alt text-white text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">Image Recognition API</h3>
+              <p class="opacity-70 mb-4 text-sm">
+                Advanced computer vision API with real-time object detection and
+                classification
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="tech-icon px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-xs"
+                  >Python</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs"
+                  >TensorFlow</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs"
+                  >FastAPI</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="text-purple-400 hover:text-purple-300 transition-colors"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="text-gray-400 hover:text-gray-300 transition-colors"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+                <span class="text-xs opacity-50">Click for details</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6 -->
+          <div
+            class="project-card glass-card rounded-3xl overflow-hidden group cursor-pointer"
+            data-category="web"
+            onclick="openProjectModal('project6')"
+          >
+            <div
+              class="aspect-video bg-gradient-to-br from-teal-500 to-blue-500 relative overflow-hidden"
+            >
+              <div
+                class="absolute inset-0 flex items-center justify-center text-6xl"
+              >
+                🎵
+              </div>
+              <div
+                class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity"
+              ></div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <i class="fas fa-external-link-alt text-white text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-3">Music Streaming Platform</h3>
+              <p class="opacity-70 mb-4 text-sm">
+                Full-stack music platform with AI-powered playlists and social
+                features
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="tech-icon px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs"
+                  >React</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs"
+                  >Express</span
+                >
+                <span
+                  class="tech-icon px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs"
+                  >PostgreSQL</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="flex space-x-3">
+                  <a
+                    href="#"
+                    class="text-purple-400 hover:text-purple-300 transition-colors"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="text-gray-400 hover:text-gray-300 transition-colors"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+                <span class="text-xs opacity-50">Click for details</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl md:text-6xl font-black mb-6">
+            Skills & <span class="gradient-text">Expertise</span>
+          </h2>
+          <p class="text-xl opacity-70 max-w-3xl mx-auto">
+            A comprehensive toolkit of modern technologies and frameworks I use
+            to build exceptional digital experiences
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-12">
+          <!-- Frontend Skills -->
+          <div class="glass-card p-8 rounded-3xl">
+            <div class="text-center mb-8">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center text-2xl"
+              >
+                🎨
+              </div>
+              <h3 class="text-2xl font-bold">Frontend Development</h3>
+            </div>
+
+            <div class="space-y-6">
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fab fa-react text-blue-400 mr-2"></i>
+                    React/Next.js
+                  </span>
+                  <span class="text-sm opacity-70">95%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="95"
+                      height="2"
+                      fill="url(#gradient1)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="95"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fab fa-vuejs text-green-400 mr-2"></i>
+                    Vue.js
+                  </span>
+                  <span class="text-sm opacity-70">90%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="90"
+                      height="2"
+                      fill="url(#gradient2)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="90"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fab fa-js-square text-yellow-400 mr-2"></i>
+                    TypeScript
+                  </span>
+                  <span class="text-sm opacity-70">88%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="88"
+                      height="2"
+                      fill="url(#gradient3)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="88"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend Skills -->
+          <div class="glass-card p-8 rounded-3xl">
+            <div class="text-center mb-8">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-green-500 to-blue-500 rounded-2xl flex items-center justify-center text-2xl"
+              >
+                ⚙️
+              </div>
+              <h3 class="text-2xl font-bold">Backend Development</h3>
+            </div>
+
+            <div class="space-y-6">
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fab fa-node-js text-green-400 mr-2"></i>
+                    Node.js
+                  </span>
+                  <span class="text-sm opacity-70">92%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="92"
+                      height="2"
+                      fill="url(#gradient4)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="92"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fab fa-python text-blue-400 mr-2"></i>
+                    Python
+                  </span>
+                  <span class="text-sm opacity-70">85%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="85"
+                      height="2"
+                      fill="url(#gradient5)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="85"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fas fa-database text-purple-400 mr-2"></i>
+                    PostgreSQL
+                  </span>
+                  <span class="text-sm opacity-70">80%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="80"
+                      height="2"
+                      fill="url(#gradient6)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="80"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI/ML Skills -->
+          <div class="glass-card p-8 rounded-3xl">
+            <div class="text-center mb-8">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-2xl"
+              >
+                🧠
+              </div>
+              <h3 class="text-2xl font-bold">AI & Machine Learning</h3>
+            </div>
+
+            <div class="space-y-6">
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fas fa-brain text-orange-400 mr-2"></i>
+                    TensorFlow
+                  </span>
+                  <span class="text-sm opacity-70">75%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="75"
+                      height="2"
+                      fill="url(#gradient7)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="75"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fas fa-robot text-purple-400 mr-2"></i>
+                    OpenAI API
+                  </span>
+                  <span class="text-sm opacity-70">90%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="90"
+                      height="2"
+                      fill="url(#gradient8)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="90"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold flex items-center">
+                    <i class="fas fa-chart-line text-red-400 mr-2"></i>
+                    Scikit-learn
+                  </span>
+                  <span class="text-sm opacity-70">70%</span>
+                </div>
+                <div class="relative">
+                  <svg class="w-full h-2" viewBox="0 0 100 2">
+                    <rect
+                      width="100"
+                      height="2"
+                      fill="rgba(255,255,255,0.1)"
+                      rx="1"
+                    />
+                    <rect
+                      width="70"
+                      height="2"
+                      fill="url(#gradient9)"
+                      rx="1"
+                      class="skill-bar"
+                      data-width="70"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technology Icons -->
+        <div class="mt-16">
+          <h3 class="text-2xl font-bold text-center mb-8">
+            Technologies I Work With
+          </h3>
+          <div class="flex flex-wrap justify-center gap-6">
+            <div
+              class="tech-icon w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-react text-blue-400"></i>
+            </div>
+            <div
+              class="tech-icon w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-vuejs text-green-400"></i>
+            </div>
+            <div
+              class="tech-icon w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-node-js text-green-500"></i>
+            </div>
+            <div
+              class="tech-icon w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-python text-yellow-400"></i>
+            </div>
+            <div
+              class="tech-icon w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-docker text-blue-500"></i>
+            </div>
+            <div
+              class="tech-icon w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-aws text-orange-400"></i>
+            </div>
+            <div
+              class="tech-icon w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-git-alt text-red-400"></i>
+            </div>
+            <div
+              class="tech-icon w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform"
+            >
+              <i class="fas fa-database text-purple-400"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG Gradients -->
+      <svg width="0" height="0">
+        <defs>
+          <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #667eea" />
+            <stop offset="100%" style="stop-color: #764ba2" />
+          </linearGradient>
+          <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #4facfe" />
+            <stop offset="100%" style="stop-color: #00f2fe" />
+          </linearGradient>
+          <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #f093fb" />
+            <stop offset="100%" style="stop-color: #f5576c" />
+          </linearGradient>
+          <linearGradient id="gradient4" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #43e97b" />
+            <stop offset="100%" style="stop-color: #38f9d7" />
+          </linearGradient>
+          <linearGradient id="gradient5" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #fa709a" />
+            <stop offset="100%" style="stop-color: #fee140" />
+          </linearGradient>
+          <linearGradient id="gradient6" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #a8edea" />
+            <stop offset="100%" style="stop-color: #fed6e3" />
+          </linearGradient>
+          <linearGradient id="gradient7" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #ff9a9e" />
+            <stop offset="100%" style="stop-color: #fecfef" />
+          </linearGradient>
+          <linearGradient id="gradient8" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #a18cd1" />
+            <stop offset="100%" style="stop-color: #fbc2eb" />
+          </linearGradient>
+          <linearGradient id="gradient9" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color: #ffecd2" />
+            <stop offset="100%" style="stop-color: #fcb69f" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl md:text-6xl font-black mb-6">
+            Services & <span class="gradient-text">Offerings</span>
+          </h2>
+          <p class="text-xl opacity-70 max-w-3xl mx-auto">
+            Comprehensive digital solutions tailored to transform your ideas
+            into exceptional experiences
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service 1 -->
+          <div class="service-card p-8 rounded-3xl group">
+            <div class="text-center mb-6">
+              <div
+                class="w-20 h-20 mx-auto mb-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform"
+              >
+                💻
+              </div>
+              <h3 class="text-2xl font-bold mb-3">Full Stack Development</h3>
+              <p class="opacity-70">
+                End-to-end web application development using modern frameworks
+                and best practices
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>React/Vue.js Frontend</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Node.js/Python Backend</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Database Design & Optimization</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>API Development & Integration</span>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button
+                class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-full font-semibold hover:scale-105 transition-transform"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-card p-8 rounded-3xl group">
+            <div class="text-center mb-6">
+              <div
+                class="w-20 h-20 mx-auto mb-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-3xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform"
+              >
+                🤖
+              </div>
+              <h3 class="text-2xl font-bold mb-3">AI Integration</h3>
+              <p class="opacity-70">
+                Integrate cutting-edge AI capabilities into your applications
+                for enhanced user experiences
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>ChatGPT Integration</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Computer Vision</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Natural Language Processing</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Recommendation Systems</span>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button
+                class="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-semibold hover:scale-105 transition-transform"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-card p-8 rounded-3xl group">
+            <div class="text-center mb-6">
+              <div
+                class="w-20 h-20 mx-auto mb-4 bg-gradient-to-r from-green-500 to-blue-500 rounded-3xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform"
+              >
+                📱
+              </div>
+              <h3 class="text-2xl font-bold mb-3">Mobile Development</h3>
+              <p class="opacity-70">
+                Cross-platform mobile applications that deliver native
+                performance and user experience
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>React Native Apps</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Progressive Web Apps</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>App Store Deployment</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Performance Optimization</span>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button
+                class="px-6 py-3 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-full font-semibold hover:scale-105 transition-transform"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-card p-8 rounded-3xl group">
+            <div class="text-center mb-6">
+              <div
+                class="w-20 h-20 mx-auto mb-4 bg-gradient-to-r from-orange-500 to-red-500 rounded-3xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform"
+              >
+                🎨
+              </div>
+              <h3 class="text-2xl font-bold mb-3">UI/UX Design</h3>
+              <p class="opacity-70">
+                User-centered design solutions that combine aesthetics with
+                functionality and accessibility
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>User Research & Testing</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Wireframing & Prototyping</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Design Systems</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Accessibility Compliance</span>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button
+                class="px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-full font-semibold hover:scale-105 transition-transform"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="service-card p-8 rounded-3xl group">
+            <div class="text-center mb-6">
+              <div
+                class="w-20 h-20 mx-auto mb-4 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-3xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform"
+              >
+                ☁️
+              </div>
+              <h3 class="text-2xl font-bold mb-3">Cloud Solutions</h3>
+              <p class="opacity-70">
+                Scalable cloud infrastructure and deployment solutions for
+                modern applications
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>AWS/Azure Deployment</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Docker Containerization</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>CI/CD Pipelines</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Performance Monitoring</span>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button
+                class="px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-full font-semibold hover:scale-105 transition-transform"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="service-card p-8 rounded-3xl group">
+            <div class="text-center mb-6">
+              <div
+                class="w-20 h-20 mx-auto mb-4 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-3xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform"
+              >
+                🚀
+              </div>
+              <h3 class="text-2xl font-bold mb-3">Consulting & Strategy</h3>
+              <p class="opacity-70">
+                Technical consulting and strategic guidance to help you make
+                informed technology decisions
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Technology Assessment</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Architecture Planning</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Code Reviews</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Team Training</span>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button
+                class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-full font-semibold hover:scale-105 transition-transform"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 relative overflow-hidden">
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-blue-900/20"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl md:text-6xl font-black mb-6">
+            Client <span class="gradient-text">Testimonials</span>
+          </h2>
+          <p class="text-xl opacity-70 max-w-3xl mx-auto">
+            What amazing people say about working with me
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card p-8 rounded-3xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👩‍💼
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Sarah Johnson</h4>
+                <p class="opacity-70">CEO, TechStart Inc.</p>
+                <div class="flex text-yellow-400 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="opacity-90 leading-relaxed">
+              "Alex delivered an exceptional AI-powered platform that exceeded
+              our expectations. His technical expertise and attention to detail
+              are outstanding. The project was completed on time and within
+              budget."
+            </p>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card p-8 rounded-3xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-green-400 to-blue-400 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👨‍💻
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Mike Chen</h4>
+                <p class="opacity-70">CTO, InnovateLab</p>
+                <div class="flex text-yellow-400 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="opacity-90 leading-relaxed">
+              "Working with Alex was a game-changer for our project. His
+              full-stack skills and innovative approach helped us launch ahead
+              of schedule. Highly recommend for any complex development needs."
+            </p>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card p-8 rounded-3xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-pink-400 to-red-400 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👩‍🎨
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Emily Davis</h4>
+                <p class="opacity-70">Designer, CreativeStudio</p>
+                <div class="flex text-yellow-400 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="opacity-90 leading-relaxed">
+              "Alex perfectly translated our design vision into a beautiful,
+              functional website. His collaboration skills and technical
+              expertise made the entire process smooth and enjoyable."
+            </p>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-card p-8 rounded-3xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-purple-400 to-indigo-400 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👨‍🚀
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">David Rodriguez</h4>
+                <p class="opacity-70">Founder, StartupXYZ</p>
+                <div class="flex text-yellow-400 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="opacity-90 leading-relaxed">
+              "The mobile app Alex developed for us has been a huge success. His
+              understanding of user experience and technical implementation is
+              impressive. We've seen a 40% increase in user engagement."
+            </p>
+          </div>
+
+          <!-- Testimonial 5 -->
+          <div class="testimonial-card p-8 rounded-3xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-teal-400 to-cyan-400 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👩‍🔬
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Dr. Lisa Wang</h4>
+                <p class="opacity-70">Research Director, AI Labs</p>
+                <div class="flex text-yellow-400 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="opacity-90 leading-relaxed">
+              "Alex's expertise in AI integration helped us bring our research
+              to market. His ability to bridge the gap between complex
+              algorithms and user-friendly interfaces is remarkable."
+            </p>
+          </div>
+
+          <!-- Testimonial 6 -->
+          <div class="testimonial-card p-8 rounded-3xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👨‍💼
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">James Thompson</h4>
+                <p class="opacity-70">VP Engineering, TechCorp</p>
+                <div class="flex text-yellow-400 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="opacity-90 leading-relaxed">
+              "Alex's cloud architecture solutions scaled our platform to handle
+              10x more users. His strategic thinking and implementation skills
+              are top-tier. A true professional in every sense."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative overflow-hidden">
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-purple-900 to-blue-900"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl md:text-6xl font-black text-white mb-6">
+            Let's Work <span class="gradient-text">Together</span>
+          </h2>
+          <p class="text-xl text-white/80 max-w-3xl mx-auto">
+            Ready to bring your ideas to life? Let's discuss your next project
+            and create something amazing together
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+          <!-- Contact Form -->
+          <div class="contact-form rounded-3xl p-8">
+            <h3 class="text-2xl font-bold text-white mb-8">
+              Send Me a Message
+            </h3>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-6">
+              <div class="input-group">
+                <input type="text" name="name" required placeholder=" " />
+                <label>Your Name</label>
+              </div>
+
+              <div class="input-group">
+                <input type="email" name="email" required placeholder=" " />
+                <label>Email Address</label>
+              </div>
+
+              <div class="input-group">
+                <input type="text" name="subject" required placeholder=" " />
+                <label>Subject</label>
+              </div>
+
+              <div class="input-group">
+                <textarea
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder=" "
+                ></textarea>
+                <label>Your Message</label>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-4 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-2xl font-semibold hover:scale-105 transition-transform"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="space-y-8">
+            <div class="glass-card p-8 rounded-3xl">
+              <h3 class="text-2xl font-bold text-white mb-6">Get In Touch</h3>
+
+              <div class="space-y-6">
+                <div
+                  class="flex items-center space-x-4 group cursor-pointer"
+                  onclick="copyToClipboard('alex.rivera@example.com')"
+                >
+                  <div
+                    class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform"
+                  >
+                    <i class="fas fa-envelope text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-white">Email</h4>
+                    <p class="text-white/70">alex.rivera@example.com</p>
+                    <p class="text-xs text-white/50">Click to copy</p>
+                  </div>
+                </div>
+
+                <div
+                  class="flex items-center space-x-4 group cursor-pointer"
+                  onclick="copyToClipboard('+1 (555) 123-4567')"
+                >
+                  <div
+                    class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform"
+                  >
+                    <i class="fas fa-phone text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-white">Phone</h4>
+                    <p class="text-white/70">+1 (555) 123-4567</p>
+                    <p class="text-xs text-white/50">Click to copy</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                  <div
+                    class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center"
+                  >
+                    <i class="fas fa-map-marker-alt text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-white">Location</h4>
+                    <p class="text-white/70">San Francisco, CA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="glass-card p-8 rounded-3xl">
+              <h3 class="text-2xl font-bold text-white mb-6">
+                Connect With Me
+              </h3>
+
+              <div class="grid grid-cols-2 gap-4">
+                <a
+                  href="#"
+                  class="flex items-center space-x-3 p-4 bg-blue-600/20 rounded-2xl hover:bg-blue-600/30 transition-colors group"
+                >
+                  <i
+                    class="fab fa-linkedin text-blue-400 text-xl group-hover:scale-110 transition-transform"
+                  ></i>
+                  <span class="text-white font-semibold">LinkedIn</span>
+                </a>
+
+                <a
+                  href="#"
+                  class="flex items-center space-x-3 p-4 bg-gray-600/20 rounded-2xl hover:bg-gray-600/30 transition-colors group"
+                >
+                  <i
+                    class="fab fa-github text-gray-400 text-xl group-hover:scale-110 transition-transform"
+                  ></i>
+                  <span class="text-white font-semibold">GitHub</span>
+                </a>
+
+                <a
+                  href="#"
+                  class="flex items-center space-x-3 p-4 bg-blue-400/20 rounded-2xl hover:bg-blue-400/30 transition-colors group"
+                >
+                  <i
+                    class="fab fa-twitter text-blue-400 text-xl group-hover:scale-110 transition-transform"
+                  ></i>
+                  <span class="text-white font-semibold">Twitter</span>
+                </a>
+
+                <a
+                  href="#"
+                  class="flex items-center space-x-3 p-4 bg-red-600/20 rounded-2xl hover:bg-red-600/30 transition-colors group"
+                >
+                  <i
+                    class="fab fa-youtube text-red-400 text-xl group-hover:scale-110 transition-transform"
+                  ></i>
+                  <span class="text-white font-semibold">YouTube</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="glass-card p-8 rounded-3xl">
+              <div class="flex items-center space-x-3 mb-4">
+                <div
+                  class="w-3 h-3 bg-green-400 rounded-full animate-pulse"
+                ></div>
+                <h3 class="text-xl font-bold text-white">
+                  Available for Projects
+                </h3>
+              </div>
+              <p class="text-white/70">
+                I'm currently accepting new projects and would love to hear
+                about your ideas. Let's schedule a call to discuss how we can
+                work together.
+              </p>
+              <button
+                class="mt-4 px-6 py-3 bg-green-500 text-white rounded-full font-semibold hover:bg-green-600 transition-colors"
+              >
+                Schedule a Call
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black text-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+          <!-- Brand -->
+          <div class="md:col-span-2">
+            <div class="text-3xl font-bold gradient-text mb-4">Alex Rivera</div>
+            <p class="text-gray-400 mb-6 max-w-md">
+              Full Stack Developer, Designer, and AI Enthusiast passionate about
+              creating innovative digital experiences that make a difference.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors"
+              >
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors"
+              >
+                <i class="fab fa-github"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-400 transition-colors"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
+              >
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="font-bold mb-4">Quick Links</h4>
+            <div class="space-y-2">
+              <a
+                href="#home"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Home</a
+              >
+              <a
+                href="#about"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >About</a
+              >
+              <a
+                href="#projects"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Projects</a
+              >
+              <a
+                href="#skills"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Skills</a
+              >
+              <a
+                href="#services"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Services</a
+              >
+              <a
+                href="#contact"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Contact</a
+              >
+            </div>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h4 class="font-bold mb-4">Services</h4>
+            <div class="space-y-2">
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Web Development</a
+              >
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Mobile Apps</a
+              >
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >AI Integration</a
+              >
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >UI/UX Design</a
+              >
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Consulting</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-400 mb-4 md:mb-0">
+            © 2024 Alex Rivera. All rights reserved.
+          </p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Privacy Policy</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Terms of Service</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Sitemap</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button
+      class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-full flex items-center justify-center opacity-0 transition-all duration-300 hover:scale-110 z-50"
+      id="backToTop"
+      onclick="scrollToTop()"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget" onclick="toggleChatbot()">
+      <i class="fas fa-comments text-white text-xl"></i>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+      <div class="modal-content text-white max-w-4xl">
+        <button
+          class="absolute top-4 right-4 text-white hover:text-gray-300 text-2xl"
+          onclick="closeProjectModal()"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div id="modalContent">
+          <!-- Dynamic content will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Initialize GSAP ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Loading Screen
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loadingScreen").classList.add("hidden");
+        }, 1000);
+      });
+
+      // Three.js Hero Background
+      let scene, camera, renderer, particles;
+
+      function initHeroBackground() {
+        const canvas = document.getElementById("heroCanvas");
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(
+          75,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          1000
+        );
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Create particles
+        const geometry = new THREE.BufferGeometry();
+        const particleCount = 1000;
+        const positions = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount * 3; i++) {
+          positions[i] = (Math.random() - 0.5) * 100;
+        }
+
+        geometry.setAttribute(
+          "position",
+          new THREE.BufferAttribute(positions, 3)
+        );
+
+        const material = new THREE.PointsMaterial({
+          color: 0x667eea,
+          size: 0.5,
+          transparent: true,
+          opacity: 0.6,
+        });
+
+        particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        camera.position.z = 30;
+
+        animate();
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        if (particles) {
+          particles.rotation.x += 0.001;
+          particles.rotation.y += 0.002;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // Typing Animation
+      const texts = [
+        "Full Stack Developer",
+        "AI Enthusiast",
+        "Creative Designer",
+        "Problem Solver",
+        "Innovation Driver",
+      ];
+      let textIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeText() {
+        const typingElement = document.getElementById("typingText");
+        const currentText = texts[textIndex];
+
+        if (isDeleting) {
+          typingElement.textContent = currentText.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typingElement.textContent = currentText.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        let typeSpeed = isDeleting ? 50 : 100;
+
+        if (!isDeleting && charIndex === currentText.length) {
+          typeSpeed = 2000;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          textIndex = (textIndex + 1) % texts.length;
+          typeSpeed = 500;
+        }
+
+        setTimeout(typeText, typeSpeed);
+      }
+
+      // Scroll Progress Indicator
+      function updateScrollProgress() {
+        const scrollProgress = document.getElementById("scrollIndicator");
+        const scrollTop = window.pageYOffset;
+        const docHeight = document.body.scrollHeight - window.innerHeight;
+        const scrollPercent = scrollTop / docHeight;
+
+        scrollProgress.style.transform = `scaleX(${scrollPercent})`;
+      }
+
+      // Navbar Scroll Effect
+      function handleNavbarScroll() {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 100) {
+          navbar.classList.add("nav-blur");
+        } else {
+          navbar.classList.remove("nav-blur");
+        }
+      }
+
+      // Back to Top Button
+      function handleBackToTop() {
+        const backToTop = document.getElementById("backToTop");
+        if (window.scrollY > 300) {
+          backToTop.style.opacity = "1";
+          backToTop.style.transform = "translateY(0)";
+        } else {
+          backToTop.style.opacity = "0";
+          backToTop.style.transform = "translateY(100px)";
+        }
+      }
+
+      // Counter Animation
+      function animateCounters() {
+        const counters = document.querySelectorAll(".counter");
+
+        counters.forEach((counter) => {
+          const target = parseInt(counter.getAttribute("data-target"));
+          const increment = target / 100;
+          let current = 0;
+
+          const updateCounter = () => {
+            if (current < target) {
+              current += increment;
+              counter.textContent = Math.ceil(current);
+              setTimeout(updateCounter, 20);
+            } else {
+              counter.textContent = target;
+            }
+          };
+
+          updateCounter();
+        });
+      }
+
+      // Skill Bar Animation
+      function animateSkillBars() {
+        const skillBars = document.querySelectorAll(".skill-bar");
+
+        skillBars.forEach((bar) => {
+          const rect = bar.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            const width = bar.getAttribute("data-width");
+            bar.style.width = width + "%";
+          }
+        });
+      }
+
+      // Project Filter
+      function initProjectFilter() {
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const projectCards = document.querySelectorAll(".project-card");
+
+        filterButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            // Remove active class from all buttons
+            filterButtons.forEach((btn) => btn.classList.remove("active"));
+            // Add active class to clicked button
+            button.classList.add("active");
+
+            const filter = button.getAttribute("data-filter");
+
+            projectCards.forEach((card) => {
+              if (
+                filter === "all" ||
+                card.getAttribute("data-category") === filter
+              ) {
+                card.style.display = "block";
+                gsap.fromTo(
+                  card,
+                  { opacity: 0, y: 20 },
+                  { opacity: 1, y: 0, duration: 0.5 }
+                );
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+      }
+
+      // Project Modal
+      const projectData = {
+        project1: {
+          title: "AI Chat Assistant",
+          description:
+            "Advanced conversational AI with natural language processing and contextual understanding capabilities.",
+          image: "🤖",
+          technologies: [
+            "React",
+            "Node.js",
+            "OpenAI API",
+            "MongoDB",
+            "Socket.io",
+          ],
+          features: [
+            "Natural language understanding",
+            "Context-aware responses",
+            "Multi-language support",
+            "Real-time chat interface",
+            "Sentiment analysis",
+          ],
+          liveUrl: "#",
+          githubUrl: "#",
+        },
+        project2: {
+          title: "Analytics Dashboard",
+          description:
+            "Real-time data visualization platform with interactive charts and predictive analytics.",
+          image: "📊",
+          technologies: [
+            "Vue.js",
+            "D3.js",
+            "Firebase",
+            "Chart.js",
+            "WebSocket",
+          ],
+          features: [
+            "Real-time data updates",
+            "Interactive visualizations",
+            "Predictive analytics",
+            "Custom dashboard builder",
+            "Export functionality",
+          ],
+          liveUrl: "#",
+          githubUrl: "#",
+        },
+        // Add more project data as needed
+      };
+
+      function openProjectModal(projectId) {
+        const modal = document.getElementById("projectModal");
+        const modalContent = document.getElementById("modalContent");
+        const project = projectData[projectId];
+
+        if (project) {
+          modalContent.innerHTML = `
+                    <div class="text-center mb-8">
+                        <div class="text-8xl mb-4">${project.image}</div>
+                        <h2 class="text-4xl font-bold mb-4">${
+                          project.title
+                        }</h2>
+                        <p class="text-xl opacity-80">${project.description}</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4">Technologies Used</h3>
+                            <div class="flex flex-wrap gap-2">
+                                ${project.technologies
+                                  .map(
+                                    (tech) =>
+                                      `<span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm">${tech}</span>`
+                                  )
+                                  .join("")}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4">Key Features</h3>
+                            <ul class="space-y-2">
+                                ${project.features
+                                  .map(
+                                    (feature) =>
+                                      `<li class="flex items-center space-x-2">
+                                        <i class="fas fa-check text-green-400"></i>
+                                        <span>${feature}</span>
+                                    </li>`
+                                  )
+                                  .join("")}
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-4">
+                        <a href="${
+                          project.liveUrl
+                        }" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-full font-semibold hover:scale-105 transition-transform">
+                            View Live Demo
+                        </a>
+                        <a href="${
+                          project.githubUrl
+                        }" class="px-6 py-3 border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-gray-800 transition-all">
+                            View Code
+                        </a>
+                    </div>
+                `;
+
+          modal.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+      }
+
+      function closeProjectModal() {
+        const modal = document.getElementById("projectModal");
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      // Contact Form Handler
+      function handleContactSubmit(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const name = formData.get("name");
+        const email = formData.get("email");
+        const subject = formData.get("subject");
+        const message = formData.get("message");
+
+        // Demo functionality - in real implementation, this would send to a server
+        alert(
+          `Thank you ${name}! Your message "${subject}" has been received. I'll get back to you at ${email} soon.`
+        );
+        event.target.reset();
+      }
+
+      // Copy to Clipboard
+      function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+          // Show a temporary notification
+          const notification = document.createElement("div");
+          notification.textContent = "Copied to clipboard!";
+          notification.className =
+            "fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg z-50";
+          document.body.appendChild(notification);
+
+          setTimeout(() => {
+            document.body.removeChild(notification);
+          }, 2000);
+        });
+      }
+
+      // Theme Toggle
+      function toggleTheme() {
+        document.body.classList.toggle("dark-mode");
+        const themeIcon = document.getElementById("themeIcon");
+        themeIcon.className = document.body.classList.contains("dark-mode")
+          ? "fas fa-sun"
+          : "fas fa-moon";
+      }
+
+      // Mobile Menu Toggle
+      function toggleMobileMenu() {
+        const mobileMenu = document.getElementById("mobileMenu");
+        mobileMenu.classList.toggle("hidden");
+      }
+
+      // Smooth Scrolling
+      function scrollToSection(sectionId) {
+        document.getElementById(sectionId).scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      function scrollToTop() {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      // Chatbot Toggle (Demo)
+      function toggleChatbot() {
+        alert(
+          "Chatbot feature coming soon! For now, please use the contact form or email me directly."
+        );
+      }
+
+      // GSAP Animations
+      function initGSAPAnimations() {
+        // Hero section animations
+        gsap.fromTo(
+          ".floating-element",
+          { y: 0, rotation: 0 },
+          {
+            y: -20,
+            rotation: 5,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            ease: "power2.inOut",
+          }
+        );
+
+        // Scroll-triggered animations
+        gsap.utils.toArray(".scroll-reveal").forEach((element) => {
+          gsap.fromTo(
+            element,
+            { opacity: 0, y: 50 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              scrollTrigger: {
+                trigger: element,
+                start: "top 80%",
+                end: "bottom 20%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        });
+
+        // Project cards hover animation
+        gsap.utils.toArray(".project-card").forEach((card) => {
+          card.addEventListener("mouseenter", () => {
+            gsap.to(card, { scale: 1.05, duration: 0.3 });
+          });
+
+          card.addEventListener("mouseleave", () => {
+            gsap.to(card, { scale: 1, duration: 0.3 });
+          });
+        });
+      }
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById("mobileMenu");
+          mobileMenu.classList.add("hidden");
+        });
+      });
+
+      // Event Listeners
+      window.addEventListener("scroll", () => {
+        updateScrollProgress();
+        handleNavbarScroll();
+        handleBackToTop();
+        animateSkillBars();
+      });
+
+      window.addEventListener("resize", () => {
+        if (renderer) {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+      });
+
+      // Initialize everything when DOM is loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        initHeroBackground();
+        typeText();
+        initProjectFilter();
+        initGSAPAnimations();
+
+        // Trigger counter animation when about section is visible
+        const aboutSection = document.getElementById("about");
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounters();
+              observer.unobserve(entry.target);
+            }
+          });
+        });
+        observer.observe(aboutSection);
+      });
+
+      // Close modal when clicking outside
+      document.getElementById("projectModal").addEventListener("click", (e) => {
+        if (e.target.id === "projectModal") {
+          closeProjectModal();
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeProjectModal();
+          const mobileMenu = document.getElementById("mobileMenu");
+          mobileMenu.classList.add("hidden");
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9712e80de7da5474',t:'MTc1NTUzNTc4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

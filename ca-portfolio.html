@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raghav Aggarwal - Chartered Accountant & Finance Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Open+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-navy: #1e3a8a;
+        --secondary-charcoal: #374151;
+        --accent-gold: #d97706;
+        --accent-silver: #9ca3af;
+        --light-gray: #f9fafb;
+        --white: #ffffff;
+        --text-dark: #111827;
+        --text-light: #6b7280;
+      }
+
+      .dark-mode {
+        --light-gray: #111827;
+        --white: #1f2937;
+        --text-dark: #f9fafb;
+        --text-light: #d1d5db;
+      }
+
+      * {
+        font-family: "Open Sans", sans-serif;
+      }
+
+      .font-serif {
+        font-family: "Merriweather", serif;
+      }
+
+      .hero-bg {
+        background: linear-gradient(
+          135deg,
+          var(--primary-navy) 0%,
+          var(--secondary-charcoal) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-bg::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        opacity: 0.3;
+      }
+
+      .floating-element {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(2deg);
+        }
+      }
+
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .service-card {
+        background: linear-gradient(145deg, #ffffff, #f8fafc);
+        border: 1px solid #e5e7eb;
+        transition: all 0.4s ease;
+      }
+
+      .dark-mode .service-card {
+        background: linear-gradient(145deg, #1f2937, #111827);
+        border: 1px solid #374151;
+      }
+
+      .service-card:hover {
+        border-color: var(--accent-gold);
+        box-shadow: 0 20px 40px rgba(217, 119, 6, 0.1);
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 12px;
+        height: 12px;
+        background: var(--accent-gold);
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        box-shadow: 0 0 0 3px var(--accent-gold);
+      }
+
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 1.5rem;
+        width: 2px;
+        height: calc(100% - 1rem);
+        background: linear-gradient(to bottom, var(--accent-gold), transparent);
+      }
+
+      .timeline-item:last-child::after {
+        display: none;
+      }
+
+      .skill-progress {
+        background: linear-gradient(90deg, var(--accent-gold), #fbbf24);
+        height: 8px;
+        border-radius: 4px;
+        transform-origin: left;
+        transform: scaleX(0);
+        transition: transform 1.5s ease-out;
+      }
+
+      .skill-progress.animate {
+        transform: scaleX(1);
+      }
+
+      .testimonial-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .dark-mode .testimonial-card {
+        background: rgba(31, 41, 55, 0.95);
+        border: 1px solid rgba(75, 85, 99, 0.2);
+      }
+
+      .nav-blur {
+        backdrop-filter: blur(20px);
+        background: rgba(255, 255, 255, 0.9);
+        border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+      }
+
+      .dark-mode .nav-blur {
+        background: rgba(17, 24, 39, 0.9);
+        border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+      }
+
+      .blog-card {
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .blog-card:hover .blog-image {
+        transform: scale(1.05);
+      }
+
+      .blog-image {
+        transition: transform 0.3s ease;
+      }
+
+      .contact-form {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(229, 231, 235, 0.5);
+      }
+
+      .dark-mode .contact-form {
+        background: rgba(31, 41, 55, 0.95);
+        border: 1px solid rgba(75, 85, 99, 0.5);
+      }
+
+      .input-group {
+        position: relative;
+      }
+
+      .input-group input,
+      .input-group textarea,
+      .input-group select {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--text-dark);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .dark-mode .input-group input,
+      .dark-mode .input-group textarea,
+      .dark-mode .input-group select {
+        background: #1f2937;
+        border-color: #374151;
+        color: #f9fafb;
+      }
+
+      .input-group input:focus,
+      .input-group textarea:focus,
+      .input-group select:focus {
+        outline: none;
+        border-color: var(--accent-gold);
+        box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+      }
+
+      .input-group label {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        color: var(--text-light);
+        transition: all 0.3s ease;
+        pointer-events: none;
+        background: var(--white);
+        padding: 0 0.5rem;
+      }
+
+      .dark-mode .input-group label {
+        background: #1f2937;
+        color: #9ca3af;
+      }
+
+      .input-group input:focus + label,
+      .input-group input:not(:placeholder-shown) + label,
+      .input-group textarea:focus + label,
+      .input-group textarea:not(:placeholder-shown) + label,
+      .input-group select:focus + label,
+      .input-group select:not([value=""]) + label {
+        top: -0.5rem;
+        left: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--accent-gold);
+      }
+
+      .certification-badge {
+        background: linear-gradient(135deg, var(--accent-gold), #fbbf24);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .certification-badge:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(217, 119, 6, 0.3);
+      }
+
+      .portfolio-filter {
+        background: var(--white);
+        border: 2px solid #e5e7eb;
+        color: var(--text-dark);
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .portfolio-filter.active,
+      .portfolio-filter:hover {
+        background: var(--accent-gold);
+        border-color: var(--accent-gold);
+        color: white;
+      }
+
+      .dark-mode .portfolio-filter {
+        background: #1f2937;
+        border-color: #374151;
+        color: #f9fafb;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 2rem;
+        max-width: 90%;
+        max-height: 90%;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .dark-mode .modal-content {
+        background: #1f2937;
+        color: #f9fafb;
+      }
+
+      .scroll-indicator {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-gold), #fbbf24);
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 9999;
+        transition: transform 0.1s ease;
+      }
+
+      @media (max-width: 768px) {
+        .card-hover:hover {
+          transform: none;
+        }
+      }
+
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--primary-navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        transition: opacity 0.5s ease;
+      }
+
+      .loading-screen.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loader {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(217, 119, 6, 0.3);
+        border-top: 3px solid var(--accent-gold);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .financial-icon {
+        opacity: 0.1;
+        position: absolute;
+        font-size: 2rem;
+        color: var(--accent-gold);
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .financial-icon:nth-child(2) {
+        animation-delay: 1s;
+      }
+      .financial-icon:nth-child(3) {
+        animation-delay: 2s;
+      }
+      .financial-icon:nth-child(4) {
+        animation-delay: 3s;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900 transition-colors duration-300">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="text-center">
+        <div class="loader mb-4"></div>
+        <p class="text-white font-semibold">Loading Excellence...</p>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Navigation -->
+    <nav
+      class="fixed top-0 w-full z-50 transition-all duration-300"
+      id="navbar"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-3">
+            <div
+              class="w-10 h-10 bg-gradient-to-r from-yellow-600 to-yellow-500 rounded-full flex items-center justify-center"
+            >
+              <span class="text-white font-bold text-lg">RA</span>
+            </div>
+            <div>
+              <div class="font-serif font-bold text-xl text-gray-900">
+                Raghav Aggarwal
+              </div>
+              <div class="text-sm text-gray-600">Chartered Accountant</div>
+            </div>
+          </div>
+
+          <div class="hidden lg:flex items-center space-x-8">
+            <a
+              href="#home"
+              class="nav-link text-gray-700 hover:text-yellow-600 font-medium transition-colors"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="nav-link text-gray-700 hover:text-yellow-600 font-medium transition-colors"
+              >About</a
+            >
+            <a
+              href="#services"
+              class="nav-link text-gray-700 hover:text-yellow-600 font-medium transition-colors"
+              >Services</a
+            >
+            <a
+              href="#portfolio"
+              class="nav-link text-gray-700 hover:text-yellow-600 font-medium transition-colors"
+              >Portfolio</a
+            >
+            <a
+              href="#skills"
+              class="nav-link text-gray-700 hover:text-yellow-600 font-medium transition-colors"
+              >Skills</a
+            >
+            <a
+              href="#blog"
+              class="nav-link text-gray-700 hover:text-yellow-600 font-medium transition-colors"
+              >Blog</a
+            >
+            <a
+              href="#testimonials"
+              class="nav-link text-gray-700 hover:text-yellow-600 font-medium transition-colors"
+              >Testimonials</a
+            >
+            <a
+              href="#contact"
+              class="nav-link text-gray-700 hover:text-yellow-600 font-medium transition-colors"
+              >Contact</a
+            >
+
+            <button
+              onclick="toggleTheme()"
+              class="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+            >
+              <i class="fas fa-moon text-gray-600" id="themeIcon"></i>
+            </button>
+          </div>
+
+          <button class="lg:hidden p-2" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars text-xl text-gray-700"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden lg:hidden bg-white border-t border-gray-200"
+      >
+        <div class="px-6 py-4 space-y-4">
+          <a
+            href="#home"
+            class="block py-2 text-gray-700 hover:text-yellow-600 font-medium"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="block py-2 text-gray-700 hover:text-yellow-600 font-medium"
+            >About</a
+          >
+          <a
+            href="#services"
+            class="block py-2 text-gray-700 hover:text-yellow-600 font-medium"
+            >Services</a
+          >
+          <a
+            href="#portfolio"
+            class="block py-2 text-gray-700 hover:text-yellow-600 font-medium"
+            >Portfolio</a
+          >
+          <a
+            href="#skills"
+            class="block py-2 text-gray-700 hover:text-yellow-600 font-medium"
+            >Skills</a
+          >
+          <a
+            href="#blog"
+            class="block py-2 text-gray-700 hover:text-yellow-600 font-medium"
+            >Blog</a
+          >
+          <a
+            href="#testimonials"
+            class="block py-2 text-gray-700 hover:text-yellow-600 font-medium"
+            >Testimonials</a
+          >
+          <a
+            href="#contact"
+            class="block py-2 text-gray-700 hover:text-yellow-600 font-medium"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="hero-bg min-h-screen flex items-center justify-center relative"
+    >
+      <!-- Floating Financial Icons -->
+      <div class="financial-icon" style="top: 20%; left: 10%">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <div class="financial-icon" style="top: 30%; right: 15%">
+        <i class="fas fa-coins"></i>
+      </div>
+      <div class="financial-icon" style="bottom: 25%; left: 20%">
+        <i class="fas fa-calculator"></i>
+      </div>
+      <div class="financial-icon" style="bottom: 35%; right: 10%">
+        <i class="fas fa-balance-scale"></i>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10"
+      >
+        <!-- Content Side -->
+        <div class="text-white">
+          <div class="mb-6">
+            <span
+              class="inline-block px-4 py-2 bg-yellow-600 text-white rounded-full text-sm font-semibold mb-4"
+            >
+              Chartered Accountant & Finance Expert
+            </span>
+          </div>
+
+          <h1
+            class="font-serif text-5xl lg:text-7xl font-bold mb-6 leading-tight"
+          >
+            Raghav <span class="text-yellow-400">Aggarwal</span>
+          </h1>
+
+          <p class="text-xl lg:text-2xl mb-8 text-gray-200 leading-relaxed">
+            Delivering strategic financial solutions with precision, integrity,
+            and expertise. Your trusted partner for comprehensive accounting and
+            financial advisory services.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-12">
+            <button
+              onclick="scrollToSection('contact')"
+              class="px-8 py-4 bg-yellow-600 text-white rounded-lg font-semibold hover:bg-yellow-700 transition-all duration-300 hover:scale-105 shadow-lg"
+            >
+              Schedule Consultation
+            </button>
+            <button
+              onclick="scrollToSection('services')"
+              class="px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-gray-900 transition-all duration-300"
+            >
+              View Services
+            </button>
+          </div>
+
+          <!-- Key Stats -->
+          <div class="grid grid-cols-3 gap-6">
+            <div class="text-center">
+              <div
+                class="text-3xl font-bold text-yellow-400 counter"
+                data-target="500"
+              >
+                0
+              </div>
+              <div class="text-sm text-gray-300">Clients Served</div>
+            </div>
+            <div class="text-center">
+              <div
+                class="text-3xl font-bold text-yellow-400 counter"
+                data-target="12"
+              >
+                0
+              </div>
+              <div class="text-sm text-gray-300">Years Experience</div>
+            </div>
+            <div class="text-center">
+              <div
+                class="text-3xl font-bold text-yellow-400 counter"
+                data-target="98"
+              >
+                0
+              </div>
+              <div class="text-sm text-gray-300">Success Rate %</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Side -->
+        <div class="relative">
+          <div class="floating-element">
+            <div class="relative">
+              <!-- Professional Portrait Placeholder -->
+              <div
+                class="w-96 h-96 mx-auto bg-gradient-to-br from-gray-200 to-gray-300 rounded-2xl shadow-2xl flex items-center justify-center text-8xl text-gray-600"
+              >
+                👨‍💼
+              </div>
+
+              <!-- Floating Credentials -->
+              <div
+                class="absolute -top-4 -right-4 bg-white rounded-xl p-4 shadow-lg"
+              >
+                <div class="text-center">
+                  <i
+                    class="fas fa-certificate text-yellow-600 text-2xl mb-2"
+                  ></i>
+                  <div class="font-bold text-gray-900">CA</div>
+                  <div class="text-xs text-gray-600">Chartered Accountant</div>
+                </div>
+              </div>
+
+              <div
+                class="absolute -bottom-4 -left-4 bg-white rounded-xl p-4 shadow-lg"
+              >
+                <div class="text-center">
+                  <i class="fas fa-award text-yellow-600 text-2xl mb-2"></i>
+                  <div class="font-bold text-gray-900">12+</div>
+                  <div class="text-xs text-gray-600">Years Experience</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
+      >
+        <div
+          class="w-6 h-10 border-2 border-white rounded-full flex justify-center"
+        >
+          <div class="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2
+            class="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-6"
+          >
+            About <span class="text-yellow-600">Raghav</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            A distinguished Chartered Accountant with over 12 years of
+            experience in delivering exceptional financial services to
+            businesses and individuals across diverse industries.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+          <!-- Biography -->
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mb-6">
+              Professional Journey
+            </h3>
+            <div class="prose prose-lg text-gray-600 mb-8">
+              <p class="mb-4">
+                Raghav Aggarwal is a highly accomplished Chartered Accountant
+                with a proven track record of delivering strategic financial
+                solutions that drive business growth and ensure regulatory
+                compliance. His expertise spans across taxation, auditing,
+                financial planning, and business advisory.
+              </p>
+              <p class="mb-4">
+                With a client-centric approach and deep understanding of complex
+                financial landscapes, Raghav has successfully guided numerous
+                organizations through challenging financial decisions, helping
+                them achieve sustainable growth and operational excellence.
+              </p>
+              <p>
+                His commitment to staying current with evolving regulations and
+                industry best practices ensures that clients receive the most
+                relevant and effective financial guidance.
+              </p>
+            </div>
+
+            <!-- Certifications -->
+            <div class="mb-8">
+              <h4 class="font-semibold text-lg text-gray-900 mb-4">
+                Certifications & Qualifications
+              </h4>
+              <div class="flex flex-wrap gap-3">
+                <span class="certification-badge">
+                  <i class="fas fa-certificate"></i>
+                  Chartered Accountant (CA)
+                </span>
+                <span class="certification-badge">
+                  <i class="fas fa-graduation-cap"></i>
+                  B.Com (Hons)
+                </span>
+                <span class="certification-badge">
+                  <i class="fas fa-award"></i>
+                  CPA Certified
+                </span>
+                <span class="certification-badge">
+                  <i class="fas fa-medal"></i>
+                  ACCA Member
+                </span>
+              </div>
+            </div>
+
+            <!-- Client Affiliations -->
+            <div>
+              <h4 class="font-semibold text-lg text-gray-900 mb-4">
+                Trusted By
+              </h4>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-gray-50 p-4 rounded-lg text-center">
+                  <div class="text-2xl mb-2">🏢</div>
+                  <div class="text-sm font-medium">Fortune 500</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg text-center">
+                  <div class="text-2xl mb-2">🏭</div>
+                  <div class="text-sm font-medium">Manufacturing</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg text-center">
+                  <div class="text-2xl mb-2">💻</div>
+                  <div class="text-sm font-medium">Tech Startups</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg text-center">
+                  <div class="text-2xl mb-2">🏪</div>
+                  <div class="text-sm font-medium">Retail Chains</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mb-8">
+              Career Milestones
+            </h3>
+            <div class="space-y-8">
+              <div class="timeline-item">
+                <div
+                  class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-600"
+                >
+                  <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-lg text-gray-900">
+                      Senior Partner
+                    </h4>
+                    <span
+                      class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full"
+                      >2020 - Present</span
+                    >
+                  </div>
+                  <p class="text-gray-600 mb-2">Aggarwal & Associates</p>
+                  <p class="text-sm text-gray-600">
+                    Leading a team of 15+ professionals, managing high-value
+                    client portfolios, and driving strategic business
+                    development initiatives.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div
+                  class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-600"
+                >
+                  <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-lg text-gray-900">
+                      Associate Partner
+                    </h4>
+                    <span
+                      class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full"
+                      >2016 - 2020</span
+                    >
+                  </div>
+                  <p class="text-gray-600 mb-2">Premier Financial Services</p>
+                  <p class="text-sm text-gray-600">
+                    Specialized in corporate taxation and financial
+                    restructuring for mid-market companies across various
+                    industries.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div
+                  class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-600"
+                >
+                  <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-lg text-gray-900">
+                      Senior Consultant
+                    </h4>
+                    <span
+                      class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full"
+                      >2012 - 2016</span
+                    >
+                  </div>
+                  <p class="text-gray-600 mb-2">Global Accounting Firm</p>
+                  <p class="text-sm text-gray-600">
+                    Managed audit engagements and provided advisory services to
+                    multinational corporations and emerging businesses.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div
+                  class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-600"
+                >
+                  <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-lg text-gray-900">
+                      Chartered Accountant
+                    </h4>
+                    <span
+                      class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full"
+                      >2012</span
+                    >
+                  </div>
+                  <p class="text-gray-600 mb-2">
+                    Institute of Chartered Accountants
+                  </p>
+                  <p class="text-sm text-gray-600">
+                    Successfully completed CA qualification with distinction,
+                    ranking in top 5% of candidates nationwide.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2
+            class="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-6"
+          >
+            Professional <span class="text-yellow-600">Services</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Comprehensive financial solutions tailored to meet your unique
+            business needs and drive sustainable growth.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service 1 -->
+          <div class="service-card card-hover p-8 rounded-2xl">
+            <div class="text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center"
+              >
+                <i class="fas fa-calculator text-white text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Tax Planning & Compliance
+              </h3>
+              <p class="text-gray-600">
+                Strategic tax planning and comprehensive compliance services to
+                optimize your tax position while ensuring full regulatory
+                adherence.
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Income Tax Planning</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">GST Compliance</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600"
+                  >Corporate Tax Advisory</span
+                >
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600"
+                  >Tax Dispute Resolution</span
+                >
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-yellow-600 text-white rounded-lg font-semibold hover:bg-yellow-700 transition-colors"
+            >
+              Learn More
+            </button>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-card card-hover p-8 rounded-2xl">
+            <div class="text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center"
+              >
+                <i class="fas fa-search-dollar text-white text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Audit & Assurance
+              </h3>
+              <p class="text-gray-600">
+                Independent audit services and assurance solutions to enhance
+                credibility and provide stakeholder confidence in financial
+                reporting.
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Statutory Audits</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Internal Audits</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Due Diligence</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Risk Assessment</span>
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+            >
+              Learn More
+            </button>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-card card-hover p-8 rounded-2xl">
+            <div class="text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center"
+              >
+                <i class="fas fa-chart-line text-white text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Financial Consulting
+              </h3>
+              <p class="text-gray-600">
+                Strategic financial advisory services to help businesses make
+                informed decisions and achieve their financial objectives.
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Financial Planning</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Investment Advisory</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Business Valuation</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Cash Flow Management</span>
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors"
+            >
+              Learn More
+            </button>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-card card-hover p-8 rounded-2xl">
+            <div class="text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center"
+              >
+                <i class="fas fa-building text-white text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Corporate Services
+              </h3>
+              <p class="text-gray-600">
+                End-to-end corporate services including company formation,
+                compliance management, and regulatory advisory for businesses of
+                all sizes.
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Company Registration</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">ROC Compliance</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Board Meetings</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Annual Filings</span>
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-colors"
+            >
+              Learn More
+            </button>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="service-card card-hover p-8 rounded-2xl">
+            <div class="text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl flex items-center justify-center"
+              >
+                <i class="fas fa-balance-scale text-white text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Legal & Regulatory
+              </h3>
+              <p class="text-gray-600">
+                Comprehensive legal and regulatory support to ensure your
+                business operates within the framework of applicable laws and
+                regulations.
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Regulatory Compliance</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Legal Documentation</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Contract Review</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Dispute Resolution</span>
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition-colors"
+            >
+              Learn More
+            </button>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="service-card card-hover p-8 rounded-2xl">
+            <div class="text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center"
+              >
+                <i class="fas fa-users text-white text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Business Advisory
+              </h3>
+              <p class="text-gray-600">
+                Strategic business advisory services to help organizations
+                navigate challenges, identify opportunities, and achieve
+                sustainable growth.
+              </p>
+            </div>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Strategic Planning</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Performance Analysis</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Process Optimization</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-check text-green-500"></i>
+                <span class="text-sm text-gray-600">Growth Strategy</span>
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+            >
+              Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2
+            class="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-6"
+          >
+            Client <span class="text-yellow-600">Portfolio</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Explore our successful engagements and the value we've delivered to
+            clients across various industries and business sizes.
+          </p>
+        </div>
+
+        <!-- Portfolio Filters -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+          <button class="portfolio-filter active" data-filter="all">
+            All Projects
+          </button>
+          <button class="portfolio-filter" data-filter="tax">
+            Tax Advisory
+          </button>
+          <button class="portfolio-filter" data-filter="audit">
+            Audit Services
+          </button>
+          <button class="portfolio-filter" data-filter="consulting">
+            Financial Consulting
+          </button>
+          <button class="portfolio-filter" data-filter="corporate">
+            Corporate Services
+          </button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div
+          class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          id="portfolioGrid"
+        >
+          <!-- Portfolio Item 1 -->
+          <div
+            class="portfolio-item card-hover bg-white rounded-2xl shadow-lg overflow-hidden"
+            data-category="tax"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center"
+            >
+              <i class="fas fa-calculator text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Manufacturing Tax Optimization
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Comprehensive tax restructuring for a mid-size manufacturing
+                company, resulting in 35% tax savings and improved compliance
+                framework.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-yellow-600 font-semibold"
+                  >Tax Planning</span
+                >
+                <button
+                  onclick="openPortfolioModal('portfolio1')"
+                  class="text-yellow-600 hover:text-yellow-700"
+                >
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Item 2 -->
+          <div
+            class="portfolio-item card-hover bg-white rounded-2xl shadow-lg overflow-hidden"
+            data-category="audit"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center"
+            >
+              <i class="fas fa-search-dollar text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Tech Startup Audit
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Complete financial audit and due diligence for a Series A tech
+                startup, facilitating successful funding round of $5M.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-blue-600 font-semibold"
+                  >Audit & Assurance</span
+                >
+                <button
+                  onclick="openPortfolioModal('portfolio2')"
+                  class="text-blue-600 hover:text-blue-700"
+                >
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Item 3 -->
+          <div
+            class="portfolio-item card-hover bg-white rounded-2xl shadow-lg overflow-hidden"
+            data-category="consulting"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center"
+            >
+              <i class="fas fa-chart-line text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Retail Chain Financial Restructuring
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Strategic financial restructuring for a national retail chain,
+                improving cash flow by 40% and reducing operational costs.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-green-600 font-semibold"
+                  >Financial Consulting</span
+                >
+                <button
+                  onclick="openPortfolioModal('portfolio3')"
+                  class="text-green-600 hover:text-green-700"
+                >
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Item 4 -->
+          <div
+            class="portfolio-item card-hover bg-white rounded-2xl shadow-lg overflow-hidden"
+            data-category="corporate"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center"
+            >
+              <i class="fas fa-building text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Healthcare Group Incorporation
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Complete corporate setup and compliance framework for a
+                healthcare group expanding operations across multiple states.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-purple-600 font-semibold"
+                  >Corporate Services</span
+                >
+                <button
+                  onclick="openPortfolioModal('portfolio4')"
+                  class="text-purple-600 hover:text-purple-700"
+                >
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Item 5 -->
+          <div
+            class="portfolio-item card-hover bg-white rounded-2xl shadow-lg overflow-hidden"
+            data-category="tax"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center"
+            >
+              <i class="fas fa-file-invoice-dollar text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                International Tax Planning
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Cross-border tax planning for multinational corporation,
+                optimizing global tax structure and ensuring compliance.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-red-600 font-semibold"
+                  >Tax Planning</span
+                >
+                <button
+                  onclick="openPortfolioModal('portfolio5')"
+                  class="text-red-600 hover:text-red-700"
+                >
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolio Item 6 -->
+          <div
+            class="portfolio-item card-hover bg-white rounded-2xl shadow-lg overflow-hidden"
+            data-category="consulting"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center"
+            >
+              <i class="fas fa-coins text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Investment Fund Advisory
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Financial advisory for private equity fund, including fund
+                structuring, compliance, and investor reporting frameworks.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-indigo-600 font-semibold"
+                  >Financial Consulting</span
+                >
+                <button
+                  onclick="openPortfolioModal('portfolio6')"
+                  class="text-indigo-600 hover:text-indigo-700"
+                >
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Certifications Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2
+            class="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-6"
+          >
+            Skills & <span class="text-yellow-600">Expertise</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            A comprehensive skill set built through years of experience and
+            continuous learning in the evolving landscape of finance and
+            accounting.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-16">
+          <!-- Skills Chart -->
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mb-8">
+              Professional Proficiency
+            </h3>
+
+            <div class="space-y-6">
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold text-gray-900"
+                    >Taxation & Compliance</span
+                  >
+                  <span class="text-sm text-gray-600">95%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div class="skill-progress" data-width="95"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold text-gray-900"
+                    >Financial Analysis</span
+                  >
+                  <span class="text-sm text-gray-600">92%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div class="skill-progress" data-width="92"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold text-gray-900"
+                    >Audit & Assurance</span
+                  >
+                  <span class="text-sm text-gray-600">90%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div class="skill-progress" data-width="90"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold text-gray-900"
+                    >Business Advisory</span
+                  >
+                  <span class="text-sm text-gray-600">88%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div class="skill-progress" data-width="88"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold text-gray-900">Corporate Law</span>
+                  <span class="text-sm text-gray-600">85%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div class="skill-progress" data-width="85"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-semibold text-gray-900"
+                    >Risk Management</span
+                  >
+                  <span class="text-sm text-gray-600">82%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div class="skill-progress" data-width="82"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certifications & Tools -->
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mb-8">
+              Certifications & Tools
+            </h3>
+
+            <!-- Certifications -->
+            <div class="mb-8">
+              <h4 class="font-semibold text-lg text-gray-900 mb-4">
+                Professional Certifications
+              </h4>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                  <i
+                    class="fas fa-certificate text-yellow-600 text-3xl mb-3"
+                  ></i>
+                  <h5 class="font-bold text-gray-900">CA</h5>
+                  <p class="text-sm text-gray-600">Chartered Accountant</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                  <i class="fas fa-award text-blue-600 text-3xl mb-3"></i>
+                  <h5 class="font-bold text-gray-900">CPA</h5>
+                  <p class="text-sm text-gray-600">
+                    Certified Public Accountant
+                  </p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                  <i class="fas fa-medal text-green-600 text-3xl mb-3"></i>
+                  <h5 class="font-bold text-gray-900">ACCA</h5>
+                  <p class="text-sm text-gray-600">Association Member</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                  <i
+                    class="fas fa-graduation-cap text-purple-600 text-3xl mb-3"
+                  ></i>
+                  <h5 class="font-bold text-gray-900">CFA</h5>
+                  <p class="text-sm text-gray-600">Level II Candidate</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Software & Tools -->
+            <div>
+              <h4 class="font-semibold text-lg text-gray-900 mb-4">
+                Software Expertise
+              </h4>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="bg-white p-3 rounded-lg shadow-md text-center">
+                  <i class="fas fa-table text-green-600 text-xl mb-2"></i>
+                  <p class="text-xs font-medium">Excel</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow-md text-center">
+                  <i class="fas fa-calculator text-blue-600 text-xl mb-2"></i>
+                  <p class="text-xs font-medium">Tally</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow-md text-center">
+                  <i class="fas fa-chart-bar text-purple-600 text-xl mb-2"></i>
+                  <p class="text-xs font-medium">QuickBooks</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow-md text-center">
+                  <i class="fas fa-database text-red-600 text-xl mb-2"></i>
+                  <p class="text-xs font-medium">SAP</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow-md text-center">
+                  <i class="fas fa-file-alt text-yellow-600 text-xl mb-2"></i>
+                  <p class="text-xs font-medium">Zoho</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow-md text-center">
+                  <i class="fas fa-cloud text-indigo-600 text-xl mb-2"></i>
+                  <p class="text-xs font-medium">Xero</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2
+            class="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-6"
+          >
+            Latest <span class="text-yellow-600">Insights</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Stay informed with the latest trends, tips, and insights in finance,
+            taxation, and business advisory from our expert perspective.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Blog Post 1 -->
+          <article
+            class="blog-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <div
+              class="blog-image h-48 bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center"
+            >
+              <i class="fas fa-coins text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center space-x-2 mb-3">
+                <span
+                  class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-semibold"
+                  >Tax Planning</span
+                >
+                <span class="text-sm text-gray-500">Dec 15, 2024</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                New Tax Regulations for FY 2024-25: What Businesses Need to Know
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Comprehensive overview of the latest tax changes and their
+                impact on business operations, including actionable strategies
+                for compliance and optimization.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">5 min read</span>
+                <button
+                  class="text-yellow-600 hover:text-yellow-700 font-semibold"
+                >
+                  Read More <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog Post 2 -->
+          <article
+            class="blog-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <div
+              class="blog-image h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center"
+            >
+              <i class="fas fa-chart-line text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center space-x-2 mb-3">
+                <span
+                  class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold"
+                  >Financial Planning</span
+                >
+                <span class="text-sm text-gray-500">Dec 10, 2024</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Cash Flow Management Strategies for Growing Businesses
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Essential techniques for maintaining healthy cash flow during
+                periods of rapid growth, including forecasting methods and
+                working capital optimization.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">7 min read</span>
+                <button class="text-blue-600 hover:text-blue-700 font-semibold">
+                  Read More <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog Post 3 -->
+          <article
+            class="blog-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <div
+              class="blog-image h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center"
+            >
+              <i class="fas fa-shield-alt text-white text-4xl"></i>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center space-x-2 mb-3">
+                <span
+                  class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold"
+                  >Risk Management</span
+                >
+                <span class="text-sm text-gray-500">Dec 5, 2024</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900 mb-3">
+                Financial Risk Assessment: A Comprehensive Guide for SMEs
+              </h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Step-by-step approach to identifying, assessing, and mitigating
+                financial risks in small and medium enterprises for sustainable
+                growth.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">6 min read</span>
+                <button
+                  class="text-green-600 hover:text-green-700 font-semibold"
+                >
+                  Read More <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="text-center mt-12">
+          <button
+            class="px-8 py-3 bg-yellow-600 text-white rounded-lg font-semibold hover:bg-yellow-700 transition-colors"
+          >
+            View All Articles
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2
+            class="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-6"
+          >
+            Client <span class="text-yellow-600">Testimonials</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Hear from our satisfied clients about their experience working with
+            us and the value we've delivered to their businesses.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👨‍💼
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-gray-900">Amit Sharma</h4>
+                <p class="text-gray-600">CEO, TechVenture Pvt Ltd</p>
+                <div class="flex text-yellow-500 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "Raghav's expertise in tax planning saved our company over ₹2
+              crores in the first year alone. His strategic approach and
+              attention to detail are exceptional. Highly recommended for any
+              business looking for reliable financial advisory."
+            </p>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-pink-400 to-pink-600 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👩‍💼
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-gray-900">Priya Mehta</h4>
+                <p class="text-gray-600">Founder, RetailMax Chain</p>
+                <div class="flex text-yellow-500 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "The financial restructuring guidance provided by Raghav
+              transformed our cash flow management. His insights helped us
+              navigate through challenging times and emerge stronger.
+              Professional, reliable, and results-driven."
+            </p>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👨‍🔬
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-gray-900">
+                  Dr. Rajesh Kumar
+                </h4>
+                <p class="text-gray-600">Director, MedCare Hospitals</p>
+                <div class="flex text-yellow-500 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "Raghav handled our multi-state expansion with remarkable
+              efficiency. His understanding of healthcare regulations and
+              corporate compliance is outstanding. We couldn't have asked for
+              better advisory support."
+            </p>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-card p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👩‍🎨
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-gray-900">Sneha Patel</h4>
+                <p class="text-gray-600">Creative Director, DesignHub</p>
+                <div class="flex text-yellow-500 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "As a creative agency, we needed someone who understood our unique
+              business model. Raghav's personalized approach and innovative
+              solutions helped us optimize our financial structure perfectly."
+            </p>
+          </div>
+
+          <!-- Testimonial 5 -->
+          <div class="testimonial-card p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-indigo-400 to-indigo-600 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👨‍🏭
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-gray-900">Vikram Singh</h4>
+                <p class="text-gray-600">MD, Industrial Solutions Ltd</p>
+                <div class="flex text-yellow-500 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "The audit and compliance services provided were thorough and
+              professional. Raghav's team identified several areas for
+              improvement that significantly enhanced our operational efficiency
+              and regulatory compliance."
+            </p>
+          </div>
+
+          <!-- Testimonial 6 -->
+          <div class="testimonial-card p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-16 h-16 bg-gradient-to-r from-red-400 to-red-600 rounded-full flex items-center justify-center text-2xl mr-4"
+              >
+                👩‍💻
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-gray-900">Anita Gupta</h4>
+                <p class="text-gray-600">CFO, FinTech Innovations</p>
+                <div class="flex text-yellow-500 mt-1">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "Working with Raghav on our Series B funding was seamless. His due
+              diligence preparation and financial modeling were instrumental in
+              securing our $15M investment round. Exceptional expertise and
+              service."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2
+            class="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-6"
+          >
+            Get In <span class="text-yellow-600">Touch</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Ready to take your financial strategy to the next level? Let's
+            discuss how we can help you achieve your business objectives with
+            our expert advisory services.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+          <!-- Contact Form -->
+          <div class="contact-form rounded-2xl p-8">
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mb-8">
+              Schedule a Consultation
+            </h3>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-6">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    name="firstName"
+                    required
+                    placeholder=" "
+                  />
+                  <label>First Name</label>
+                </div>
+                <div class="input-group">
+                  <input type="text" name="lastName" required placeholder=" " />
+                  <label>Last Name</label>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <input type="email" name="email" required placeholder=" " />
+                <label>Email Address</label>
+              </div>
+
+              <div class="input-group">
+                <input type="tel" name="phone" required placeholder=" " />
+                <label>Phone Number</label>
+              </div>
+
+              <div class="input-group">
+                <select name="service" required>
+                  <option value="">Select Service</option>
+                  <option value="tax-planning">
+                    Tax Planning & Compliance
+                  </option>
+                  <option value="audit">Audit & Assurance</option>
+                  <option value="financial-consulting">
+                    Financial Consulting
+                  </option>
+                  <option value="corporate-services">Corporate Services</option>
+                  <option value="business-advisory">Business Advisory</option>
+                  <option value="other">Other</option>
+                </select>
+                <label>Service Required</label>
+              </div>
+
+              <div class="input-group">
+                <textarea
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder=" "
+                ></textarea>
+                <label>Message</label>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-4 bg-yellow-600 text-white rounded-lg font-semibold hover:bg-yellow-700 transition-colors"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="space-y-8">
+            <!-- Contact Details -->
+            <div class="bg-gray-50 p-8 rounded-2xl">
+              <h3 class="font-serif text-2xl font-bold text-gray-900 mb-6">
+                Contact Information
+              </h3>
+
+              <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-map-marker-alt text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900">Office Address</h4>
+                    <p class="text-gray-600">
+                      123 Business District, Connaught Place<br />
+                      New Delhi - 110001, India
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-phone text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900">Phone Numbers</h4>
+                    <p class="text-gray-600">
+                      +91 98765 43210<br />
+                      +91 11 4567 8900
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-envelope text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900">Email Address</h4>
+                    <p class="text-gray-600">
+                      raghav@aggarwalassociates.com<br />
+                      info@aggarwalassociates.com
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-clock text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900">Business Hours</h4>
+                    <p class="text-gray-600">
+                      Monday - Friday: 9:00 AM - 6:00 PM<br />
+                      Saturday: 10:00 AM - 2:00 PM
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="bg-gray-50 p-8 rounded-2xl">
+              <h3 class="font-serif text-2xl font-bold text-gray-900 mb-6">
+                Connect With Us
+              </h3>
+
+              <div class="grid grid-cols-2 gap-4">
+                <a
+                  href="#"
+                  class="flex items-center space-x-3 p-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                >
+                  <i class="fab fa-linkedin text-xl"></i>
+                  <span class="font-semibold">LinkedIn</span>
+                </a>
+
+                <a
+                  href="#"
+                  class="flex items-center space-x-3 p-4 bg-blue-400 text-white rounded-lg hover:bg-blue-500 transition-colors"
+                >
+                  <i class="fab fa-twitter text-xl"></i>
+                  <span class="font-semibold">Twitter</span>
+                </a>
+
+                <a
+                  href="#"
+                  class="flex items-center space-x-3 p-4 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                >
+                  <i class="fab fa-youtube text-xl"></i>
+                  <span class="font-semibold">YouTube</span>
+                </a>
+
+                <a
+                  href="#"
+                  class="flex items-center space-x-3 p-4 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                >
+                  <i class="fab fa-whatsapp text-xl"></i>
+                  <span class="font-semibold">WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div
+              class="bg-gray-200 h-64 rounded-2xl flex items-center justify-center"
+            >
+              <div class="text-center">
+                <i
+                  class="fas fa-map-marked-alt text-4xl text-gray-400 mb-4"
+                ></i>
+                <p class="text-gray-600">Interactive Map</p>
+                <p class="text-sm text-gray-500">Connaught Place, New Delhi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-900 text-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+          <!-- Brand -->
+          <div class="md:col-span-2">
+            <div class="flex items-center space-x-3 mb-6">
+              <div
+                class="w-12 h-12 bg-gradient-to-r from-yellow-600 to-yellow-500 rounded-full flex items-center justify-center"
+              >
+                <span class="text-white font-bold text-xl">RA</span>
+              </div>
+              <div>
+                <div class="font-serif font-bold text-2xl">Raghav Aggarwal</div>
+                <div class="text-gray-400">
+                  Chartered Accountant & Finance Professional
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-400 mb-6 max-w-md">
+              Delivering strategic financial solutions with precision,
+              integrity, and expertise. Your trusted partner for comprehensive
+              accounting and financial advisory services.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors"
+              >
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-400 transition-colors"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
+              >
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-600 transition-colors"
+              >
+                <i class="fab fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="font-bold mb-4">Quick Links</h4>
+            <div class="space-y-2">
+              <a
+                href="#home"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Home</a
+              >
+              <a
+                href="#about"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >About</a
+              >
+              <a
+                href="#services"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Services</a
+              >
+              <a
+                href="#portfolio"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Portfolio</a
+              >
+              <a
+                href="#skills"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Skills</a
+              >
+              <a
+                href="#blog"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Blog</a
+              >
+              <a
+                href="#contact"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Contact</a
+              >
+            </div>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h4 class="font-bold mb-4">Services</h4>
+            <div class="space-y-2">
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Tax Planning</a
+              >
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Audit Services</a
+              >
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Financial Consulting</a
+              >
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Corporate Services</a
+              >
+              <a
+                href="#"
+                class="block text-gray-400 hover:text-white transition-colors"
+                >Business Advisory</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-400 mb-4 md:mb-0">
+            © 2024 Raghav Aggarwal & Associates. All rights reserved.
+          </p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Privacy Policy</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Terms of Service</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"
+              >Disclaimer</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button
+      class="fixed bottom-8 right-8 w-12 h-12 bg-yellow-600 text-white rounded-full flex items-center justify-center opacity-0 transition-all duration-300 hover:scale-110 z-50"
+      id="backToTop"
+      onclick="scrollToTop()"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Portfolio Modal -->
+    <div class="modal" id="portfolioModal">
+      <div class="modal-content max-w-4xl">
+        <button
+          class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl"
+          onclick="closePortfolioModal()"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div id="portfolioModalContent">
+          <!-- Dynamic content will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Initialize GSAP ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Loading Screen
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loadingScreen").classList.add("hidden");
+        }, 1500);
+      });
+
+      // Counter Animation
+      function animateCounters() {
+        const counters = document.querySelectorAll(".counter");
+
+        counters.forEach((counter) => {
+          const target = parseInt(counter.getAttribute("data-target"));
+          const increment = target / 100;
+          let current = 0;
+
+          const updateCounter = () => {
+            if (current < target) {
+              current += increment;
+              counter.textContent = Math.ceil(current);
+              setTimeout(updateCounter, 30);
+            } else {
+              counter.textContent = target;
+            }
+          };
+
+          updateCounter();
+        });
+      }
+
+      // Skill Progress Animation
+      function animateSkillBars() {
+        const skillBars = document.querySelectorAll(".skill-progress");
+
+        skillBars.forEach((bar) => {
+          const rect = bar.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            bar.classList.add("animate");
+          }
+        });
+      }
+
+      // Portfolio Filter
+      function initPortfolioFilter() {
+        const filterButtons = document.querySelectorAll(".portfolio-filter");
+        const portfolioItems = document.querySelectorAll(".portfolio-item");
+
+        filterButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            // Remove active class from all buttons
+            filterButtons.forEach((btn) => btn.classList.remove("active"));
+            // Add active class to clicked button
+            button.classList.add("active");
+
+            const filter = button.getAttribute("data-filter");
+
+            portfolioItems.forEach((item) => {
+              if (
+                filter === "all" ||
+                item.getAttribute("data-category") === filter
+              ) {
+                item.style.display = "block";
+                gsap.fromTo(
+                  item,
+                  { opacity: 0, y: 20 },
+                  { opacity: 1, y: 0, duration: 0.5 }
+                );
+              } else {
+                item.style.display = "none";
+              }
+            });
+          });
+        });
+      }
+
+      // Portfolio Modal Data
+      const portfolioData = {
+        portfolio1: {
+          title: "Manufacturing Tax Optimization",
+          category: "Tax Planning",
+          client: "Mid-size Manufacturing Company",
+          duration: "6 months",
+          description:
+            "Comprehensive tax restructuring project that involved analyzing the company's entire tax structure, identifying optimization opportunities, and implementing strategic changes.",
+          challenge:
+            "The client was facing high tax burden due to inefficient structure and lack of proper tax planning strategies.",
+          solution:
+            "Implemented a comprehensive tax optimization strategy including restructuring of business operations, utilization of available exemptions, and strategic timing of transactions.",
+          results: [
+            "35% reduction in overall tax liability",
+            "Improved compliance framework",
+            "Enhanced cash flow management",
+            "Streamlined reporting processes",
+          ],
+          technologies: [
+            "Tax Planning Software",
+            "Compliance Management",
+            "Financial Modeling",
+          ],
+          testimonial:
+            "The tax optimization strategies implemented by Raghav saved us significant costs while ensuring full compliance.",
+        },
+        // Add more portfolio data as needed
+      };
+
+      function openPortfolioModal(portfolioId) {
+        const modal = document.getElementById("portfolioModal");
+        const modalContent = document.getElementById("portfolioModalContent");
+        const portfolio = portfolioData[portfolioId];
+
+        if (portfolio) {
+          modalContent.innerHTML = `
+                    <div class="mb-8">
+                        <h2 class="font-serif text-3xl font-bold text-gray-900 mb-4">${
+                          portfolio.title
+                        }</h2>
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-semibold">${
+                              portfolio.category
+                            }</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">${
+                              portfolio.client
+                            }</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">${
+                              portfolio.duration
+                            }</span>
+                        </div>
+                        <p class="text-lg text-gray-600">${
+                          portfolio.description
+                        }</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="font-bold text-xl text-gray-900 mb-4">Challenge</h3>
+                            <p class="text-gray-600 mb-6">${
+                              portfolio.challenge
+                            }</p>
+                            
+                            <h3 class="font-bold text-xl text-gray-900 mb-4">Solution</h3>
+                            <p class="text-gray-600">${portfolio.solution}</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-bold text-xl text-gray-900 mb-4">Results Achieved</h3>
+                            <ul class="space-y-2 mb-6">
+                                ${portfolio.results
+                                  .map(
+                                    (result) =>
+                                      `<li class="flex items-center space-x-2">
+                                        <i class="fas fa-check text-green-500"></i>
+                                        <span class="text-gray-600">${result}</span>
+                                    </li>`
+                                  )
+                                  .join("")}
+                            </ul>
+                            
+                            <h3 class="font-bold text-xl text-gray-900 mb-4">Tools & Technologies</h3>
+                            <div class="flex flex-wrap gap-2">
+                                ${portfolio.technologies
+                                  .map(
+                                    (tech) =>
+                                      `<span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">${tech}</span>`
+                                  )
+                                  .join("")}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="font-bold text-lg text-gray-900 mb-3">Client Testimonial</h3>
+                        <p class="text-gray-600 italic">"${
+                          portfolio.testimonial
+                        }"</p>
+                    </div>
+                `;
+
+          modal.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+      }
+
+      function closePortfolioModal() {
+        const modal = document.getElementById("portfolioModal");
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      // Contact Form Handler
+      function handleContactSubmit(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const firstName = formData.get("firstName");
+        const lastName = formData.get("lastName");
+        const email = formData.get("email");
+        const service = formData.get("service");
+
+        // Demo functionality - in real implementation, this would send to a server
+        alert(
+          `Thank you ${firstName} ${lastName}! Your inquiry about ${service} has been received. We'll contact you at ${email} within 24 hours.`
+        );
+        event.target.reset();
+      }
+
+      // Scroll Progress Indicator
+      function updateScrollProgress() {
+        const scrollProgress = document.getElementById("scrollIndicator");
+        const scrollTop = window.pageYOffset;
+        const docHeight = document.body.scrollHeight - window.innerHeight;
+        const scrollPercent = scrollTop / docHeight;
+
+        scrollProgress.style.transform = `scaleX(${scrollPercent})`;
+      }
+
+      // Navbar Scroll Effect
+      function handleNavbarScroll() {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 100) {
+          navbar.classList.add("nav-blur");
+        } else {
+          navbar.classList.remove("nav-blur");
+        }
+      }
+
+      // Back to Top Button
+      function handleBackToTop() {
+        const backToTop = document.getElementById("backToTop");
+        if (window.scrollY > 300) {
+          backToTop.style.opacity = "1";
+          backToTop.style.transform = "translateY(0)";
+        } else {
+          backToTop.style.opacity = "0";
+          backToTop.style.transform = "translateY(100px)";
+        }
+      }
+
+      // Theme Toggle
+      function toggleTheme() {
+        document.body.classList.toggle("dark-mode");
+        const themeIcon = document.getElementById("themeIcon");
+        themeIcon.className = document.body.classList.contains("dark-mode")
+          ? "fas fa-sun"
+          : "fas fa-moon";
+      }
+
+      // Mobile Menu Toggle
+      function toggleMobileMenu() {
+        const mobileMenu = document.getElementById("mobileMenu");
+        mobileMenu.classList.toggle("hidden");
+      }
+
+      // Smooth Scrolling
+      function scrollToSection(sectionId) {
+        document.getElementById(sectionId).scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      function scrollToTop() {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      // GSAP Animations
+      function initGSAPAnimations() {
+        // Hero section animations
+        gsap.fromTo(
+          ".floating-element",
+          { y: 0, rotation: 0 },
+          {
+            y: -20,
+            rotation: 2,
+            duration: 4,
+            repeat: -1,
+            yoyo: true,
+            ease: "power2.inOut",
+          }
+        );
+
+        // Scroll-triggered animations for cards
+        gsap.utils.toArray(".card-hover").forEach((card) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 50 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              scrollTrigger: {
+                trigger: card,
+                start: "top 85%",
+                end: "bottom 15%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        });
+
+        // Timeline items animation
+        gsap.utils.toArray(".timeline-item").forEach((item, index) => {
+          gsap.fromTo(
+            item,
+            { opacity: 0, x: -50 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.6,
+              delay: index * 0.2,
+              scrollTrigger: {
+                trigger: item,
+                start: "top 80%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        });
+      }
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById("mobileMenu");
+          mobileMenu.classList.add("hidden");
+        });
+      });
+
+      // Event Listeners
+      window.addEventListener("scroll", () => {
+        updateScrollProgress();
+        handleNavbarScroll();
+        handleBackToTop();
+        animateSkillBars();
+      });
+
+      // Initialize everything when DOM is loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        initPortfolioFilter();
+        initGSAPAnimations();
+
+        // Trigger counter animation when hero section is visible
+        const heroSection = document.getElementById("home");
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounters();
+              observer.unobserve(entry.target);
+            }
+          });
+        });
+        observer.observe(heroSection);
+      });
+
+      // Close modal when clicking outside
+      document
+        .getElementById("portfolioModal")
+        .addEventListener("click", (e) => {
+          if (e.target.id === "portfolioModal") {
+            closePortfolioModal();
+          }
+        });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closePortfolioModal();
+          const mobileMenu = document.getElementById("mobileMenu");
+          mobileMenu.classList.add("hidden");
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'97131245c150899d',t:'MTc1NTUzNzUxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
